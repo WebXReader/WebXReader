@@ -1,3 +1,12 @@
+# WebXReader — Robots Exclusion Protocol
+# https://github.com/xensenx/WebXReader
+#
+# WebXReader welcomes search engine crawlers, AI search
+# crawlers, AI training crawlers and archival bots.
+#
+# WebXReader is an open-source, local-first document reader
+# licensed under AGPL-3.0.
+
 User-agent: *
 Allow: /
 
