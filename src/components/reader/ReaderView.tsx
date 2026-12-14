@@ -27,6 +27,7 @@ import { useBookmarks } from '../../hooks/useBookmarks';
 import { useReaderSettings } from '../../hooks/useReaderSettings';
 import { useBookSeries } from '../../features/series/use-book-series';
 import { BOOK_COMPLETION_THRESHOLD, getSeriesPath, summarizeSeries } from '../../features/series/series';
+import { getShelfPath, isShelfId } from '../../features/library/shelf-path';
 import { getVolumeLabel } from '../../features/series/volume-order';
 
 
@@ -160,10 +161,12 @@ export function ReaderView() {
   const navigate = useNavigate();
   const { state: navigationState } = useLocation();
   const fromSeries: unknown = navigationState?.fromSeries;
+  const fromShelf: unknown = navigationState?.fromShelf;
   const fromWorkspace = typeof navigationState?.previousAppPage === 'string';
   const workspaceBack = useAppBack();
-  const returnPath = typeof fromSeries === 'string' ? getSeriesPath(fromSeries) : '/';
-  const backLabel = fromWorkspace ? workspaceBack.backLabel : returnPath === '/' ? 'Back to Library' : 'Back to series';
+  const returnPath = isShelfId(fromShelf) ? getShelfPath(fromShelf) : typeof fromSeries === 'string' ? getSeriesPath(fromSeries) : '/';
+  const backLabel = fromWorkspace ? workspaceBack.backLabel
+    : isShelfId(fromShelf) ? 'Back to shelf' : returnPath === '/' ? 'Back to Library' : 'Back to series';
   const returnLabel = backLabel.replace(/^Back /, 'Return ');
   const goBack = () => fromWorkspace ? workspaceBack.goBack() : navigate(returnPath);
   const seriesContext = useBookSeries(bookId);
@@ -1005,7 +1008,7 @@ export function ReaderView() {
       {nextVolume && (
         <aside className={styles.nextVolume} aria-label="Next in series">
           <span className={styles.nextVolumeDetails}><small>Next in series</small><strong>{nextVolume.title}</strong></span>
-          <Link className={styles.nextVolumeLink} to={`/read/${nextVolume.id}`} state={{ fromSeries }} onClick={flush}>
+          <Link className={styles.nextVolumeLink} to={`/read/${nextVolume.id}`} state={{ fromSeries, fromShelf }} onClick={flush}>
             Open next <ArrowRight size={15} aria-hidden="true" />
           </Link>
           <Button size="sm" variant="ghost" type="button" icon={<X size={16} />} aria-label="Dismiss next book"

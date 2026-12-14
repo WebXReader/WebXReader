@@ -8,10 +8,29 @@
 
 .main {
   flex: 1;
+  min-width: 0;
   width: 100%;
   max-width: 1120px;
   margin: 0 auto;
   padding: var(--space-5) clamp(var(--space-3), 2vw, var(--space-6)) var(--space-6);
+}
+
+.container[data-marquee-active] {
+  user-select: none;
+}
+
+.marquee {
+  display: none;
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: calc(var(--z-sticky) - 1);
+  pointer-events: none;
+  border: 1px solid var(--color-accent);
+  background: var(--color-accent-light);
+}
+
+.container[data-marquee-active] > .marquee {
+  display: block;
 }
 
 .libraryTitle {
